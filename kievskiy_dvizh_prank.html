@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>КИЕВСКИЙ ДВИЖ — системное уведомление</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: grid; place-items: center;
+    padding: 22px; background: radial-gradient(ellipse at center, #111b20 0%, #050709 68%);
+    color: #d8e1e4; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  .panel {
+    width: min(100%, 680px); border: 1px solid #31444b; border-radius: 14px;
+    background: rgba(5,10,13,.96); padding: clamp(20px, 5vw, 38px);
+    box-shadow: 0 0 45px #00ff7b12, inset 0 0 35px #00ff7b08;
+  }
+  .top { display:flex; justify-content:space-between; gap:12px; align-items:center; }
+  .tag { color:#ff5252; border:1px solid #a52e35; padding:6px 9px; font-size:11px; letter-spacing:1px; }
+  .brand { color:#6bff9c; font-size:12px; letter-spacing:2px; }
+  h1 { color:#ff424c; text-align:center; font-size:clamp(25px, 6vw, 42px); margin:34px 0 8px; text-shadow:0 0 18px #ff273b66; }
+  h2 { color:#6bff9c; text-align:center; font-size:clamp(18px, 4vw, 25px); letter-spacing:3px; margin:0 0 25px; }
+  .line { height:1px; background:#26383e; margin:22px 0; }
+  .label { color:#6bff9c; font-size:12px; letter-spacing:1px; }
+  .data { line-height:1.9; font-size:14px; overflow-wrap:anywhere; }
+  .warning { color:#ff525d; text-align:center; font-weight:800; line-height:1.6; font-size:15px; }
+  .reveal { display:none; margin-top:22px; padding:18px; border:1px solid #6bff9c66; background:#6bff9c0c; text-align:center; }
+  .reveal strong { display:block; color:#6bff9c; font-size:clamp(20px,5vw,30px); margin:10px 0; }
+  .status { color:#6bff9c; font-size:12px; min-height:18px; }
+  .bar { height:8px; background:#182329; border-radius:20px; overflow:hidden; margin:12px 0; }
+  .fill { width:0; height:100%; background:#6bff9c; box-shadow:0 0 12px #6bff9c; transition:width .2s; }
+  button { display:block; margin:22px auto 0; padding:12px 18px; background:#102219; color:#6bff9c; border:1px solid #6bff9c; border-radius:6px; font:inherit; cursor:pointer; }
+  button:hover { background:#183626; }
+  footer { color:#82949a; text-align:center; font-size:11px; line-height:1.6; margin-top:24px; }
+  .scan { animation:pulse 1.2s infinite alternate; }
+  @keyframes pulse { from { opacity:.65 } to { opacity:1 } }
+</style>
+</head>
+<body>
+<main class="panel">
+  <div class="top">
+    <span class="tag">SIMULATED ALERT</span>
+    <span class="brand">KYIVSKIY DVIZH</span>
+  </div>
+  <h1 class="scan">СИСТЕМА ОБНАРУЖЕНА</h1>
+  <h2>КИЕВСКИЙ ДВИЖ</h2>
+  <div class="line"></div>
+  <div class="label">[ ДЕМОНСТРАЦИЯ СКАНИРОВАНИЯ ]</div>
+  <p class="data" id="status">Подготовка шуточного отчёта...</p>
+  <div class="bar"><div class="fill" id="fill"></div></div>
+  <div class="status" id="percent">0%</div>
+  <div class="line"></div>
+  <div class="data">
+    IP-АДРЕС: <span style="color:#ffcf70">НЕ СОБИРАЕТСЯ</span><br>
+    МЕСТОПОЛОЖЕНИЕ: <span style="color:#ffcf70">НЕ ОПРЕДЕЛЯЕТСЯ</span><br>
+    СТАТУС ОБЪЕКТА: <span style="color:#6bff9c">НАЙДЕН В ЭТОМ РОЗЫГРЫШЕ</span>
+  </div>
+  <div class="line"></div>
+  <div class="warning">ВЫ БЫЛИ «ВЗЛОМАНЫ» ХАКЕРСКОЙ ГРУППОЙ «КИЕВСКИЙ ДВИЖ»</div>
+  <section class="reveal" id="reveal">
+    <div>ОФИЦИАЛЬНОЕ УВЕДОМЛЕНИЕ</div>
+    <strong>ТЕПЕРЬ ВЫ В РУКОВОДСТВЕ ВЛАДА ЖУРАВСКОГО</strong>
+    <div style="color:#ffcf70;font-weight:bold">ПОЗДРАВЛЯЕМ. ВЫ ПОПАЛИСЬ, ЛОШАРА.</div>
+  </section>
+  <button id="again" type="button">ПОВТОРИТЬ СКАНИРОВАНИЕ</button>
+  <footer>Это шуточная страница. Она не взламывает устройство, не получает IP-адрес и не собирает личные данные.</footer>
+</main>
+<script>
+const statusEl = document.getElementById('status');
+const fill = document.getElementById('fill');
+const percent = document.getElementById('percent');
+const reveal = document.getElementById('reveal');
+const again = document.getElementById('again');
+const steps = [
+  'Инициализация шуточного сканирования...',
+  'Проверка воображаемых системных файлов...',
+  'Поиск следов великого киберпреступления...',
+  'Связь с руководством «Киевского движa» установлена...',
+  'Подготовка персонального поздравления...'
+];
+let timer;
+function run() {
+  clearInterval(timer);
+  let n = 0;
+  reveal.style.display = 'none';
+  fill.style.width = '0%';
+  percent.textContent = '0%';
+  statusEl.textContent = steps[0];
+  timer = setInterval(() => {
+    n += 2;
+    fill.style.width = n + '%';
+    percent.textContent = n + '%';
+    statusEl.textContent = steps[Math.min(steps.length - 1, Math.floor(n / 22))];
+    if (n >= 100) {
+      clearInterval(timer);
+      statusEl.textContent = 'Сканирование завершено. Результат готов.';
+      reveal.style.display = 'block';
+    }
+  }, 90);
+}
+again.addEventListener('click', run);
+run();
+</script>
+</body>
+</html>
